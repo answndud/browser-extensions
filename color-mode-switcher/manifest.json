@@ -1,0 +1,36 @@
+{
+  "manifest_version": 3,
+  "name": "Color Mode Switcher",
+  "short_name": "Color Mode",
+  "version": "1.0.0",
+  "description": "웹사이트의 라이트, 다크, 시스템 컬러 모드를 사이트별로 전환합니다",
+  "permissions": [
+    "activeTab",
+    "storage",
+    "scripting"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Color Mode Switcher"
+  },
+  "commands": {
+    "_execute_action": {
+      "suggested_key": {
+        "default": "Ctrl+M",
+        "mac": "Command+M"
+      },
+      "description": "Color Mode Switcher 열기"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["settings.js", "theme-engine.js", "content.js"],
+      "css": ["inject.css"],
+      "run_at": "document_start"
+    }
+  ],
+  "background": {
+    "service_worker": "background.js"
+  }
+}

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <style>
+    body {
+      background-color: #1b1e28;
+      color: #a6accd;
+      font-family: 'Consolas', monospace;
+      width: 320px;
+      padding: 15px;
+      margin: 0;
+    }
+    h2 {
+      margin-top: 0;
+      font-size: 15px;
+      color: #e4f0fb;
+      margin-bottom: 10px;
+    }
+    p.desc {
+      font-size: 12px;
+      color: #767c9d;
+      margin-bottom: 10px;
+      line-height: 1.4;
+    }
+    textarea {
+      width: 100%;
+      height: 120px;
+      background: #11141d;
+      color: #a6accd;
+      border: 1px solid #303340;
+      border-radius: 6px;
+      padding: 8px;
+      box-sizing: border-box;
+      font-family: 'Consolas', monospace;
+      font-size: 13px;
+      resize: none;
+      margin-bottom: 10px;
+    }
+    textarea:focus {
+      outline: none;
+      border-color: #5de4c7;
+    }
+    .btn-group {
+      display: flex;
+      gap: 10px;
+    }
+    button {
+      flex: 1;
+      border: none;
+      padding: 10px;
+      border-radius: 6px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+    button:hover {
+      opacity: 0.8;
+    }
+    #save-btn {
+      background-color: #5de4c7;
+      color: #1b1e28;
+    }
+    #delete-btn {
+      background-color: #f087bd;
+      color: #1b1e28;
+    }
+    #status {
+      margin-top: 10px;
+      font-size: 12px;
+      color: #add7ff;
+      text-align: center;
+      min-height: 15px;
+    }
+  </style>
+</head>
+<body>
+  <h2>보호 명단 (Whitelist)</h2>
+  <p class="desc">삭제하지 않고 유지할 사이트의 도메인을 한 줄에 하나씩 입력하세요. (예: naver.com)</p>
+  
+  <textarea id="whitelist" placeholder="naver.com&#10;github.com&#10;google.com"></textarea>
+  
+  <div class="btn-group">
+    <button id="save-btn">명단 저장</button>
+    <button id="delete-btn">나머지 삭제</button>
+  </div>
+  
+  <div id="status"></div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

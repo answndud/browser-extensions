@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "Drag Link Opener",
+  "description": "Open all non-duplicate links inside the last dragged area.",
+  "version": "0.1.0",
+  "permissions": ["tabs"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "commands": {
+    "open-links-in-drag-area": {
+      "suggested_key": {
+        "default": "Alt+Shift+L",
+        "mac": "Command+Shift+L"
+      },
+      "description": "Open links in the last dragged area"
+    }
+  }
+}

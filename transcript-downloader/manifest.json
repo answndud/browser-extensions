@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "Transcript Downloader",
+  "version": "1.6",
+  "description": "YouTube 트랜스크립트를 다운로드하는 기능을 버튼과 우클릭 메뉴로 제공합니다.",
+  "permissions": [
+    "activeTab",
+    "contextMenus"
+  ],
+  "host_permissions": [
+    "*://*.youtube.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "YouTube Transcript Downloader Enhanced"
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://*.youtube.com/*"],
+      "js": ["content.js"]
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["page-bridge.js"],
+      "matches": ["*://*.youtube.com/*"]
+    }
+  ]
+}

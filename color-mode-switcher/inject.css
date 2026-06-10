@@ -1,0 +1,8 @@
+html.cms-color-mode-active {
+  transition: background-color 80ms linear, color 80ms linear;
+}
+
+html.cms-color-mode-active,
+html.cms-color-mode-active body {
+  min-height: 100%;
+}

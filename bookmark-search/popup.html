@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Bookmark Search</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <main class="shell">
+  <header class="header">
+    <div>
+      <div class="title">Bookmark Search</div>
+      <div class="hint">Search bookmarks with folder context.</div>
+    </div>
+  </header>
+
+  <section class="searchRow">
+    <input id="q" type="text" autocomplete="off" placeholder="Search title or URL" />
+    <button id="clearBtn" title="Clear">Clear</button>
+    <button id="openAllBtn" title="Open all results in new tabs" disabled>Open All</button>
+  </section>
+
+  <section class="recentSearchesAndSort">
+    <div class="sortRow">
+      <select id="searchScope" title="Search scope">
+        <option value="both">Title + URL</option>
+        <option value="title">Title only</option>
+        <option value="url">URL only</option>
+      </select>
+      <select id="sortSelect" title="Sort results">
+        <option value="name">Sort by Name (A-Z)</option>
+        <option value="modified">Sort by Date (Newest)</option>
+        <option value="folder">Sort by Folder</option>
+      </select>
+      <button id="urlConvertToggle" title="Open URL converter" class="toolBtn">URL Convert</button>
+      <button id="nameConvertToggle" title="Open name converter" class="toolBtn">Name Convert</button>
+    </div>
+  </section>
+
+  <div id="urlConvertPanel" class="urlConvertPanel" style="display: none;">
+    <div class="convertHeader">
+      <h3>URL 일괄 변환</h3>
+      <button id="closeConvert" class="closeBtn">✕</button>
+    </div>
+    <div class="convertForm">
+      <input id="findUrl" type="text" placeholder="Find URL (e.g., https://v1.com)" />
+      <input id="replaceUrl" type="text" placeholder="Replace URL (leave blank to delete)" />
+      <button id="convertBtn" class="convertActionBtn">URL 변환</button>
+    </div>
+    <div id="convertStatus" class="convertStatus"></div>
+  </div>
+
+  <div id="nameConvertPanel" class="nameConvertPanel" style="display: none;">
+    <div class="convertHeader">
+      <h3>제목 일괄 변환</h3>
+      <button id="closeNameConvert" class="closeBtn">✕</button>
+    </div>
+    <div class="convertForm">
+      <input id="findName" type="text" placeholder="Find text (e.g., | Bloomberg)" />
+      <input id="replaceName" type="text" placeholder="Replace with (leave blank to delete)" />
+      <button id="convertNameBtn" class="convertActionBtn">제목 변환</button>
+    </div>
+    <div id="nameConvertStatus" class="convertStatus"></div>
+  </div>
+
+  <div class="statusRow">
+    <div class="status" id="status">Loading bookmark index…</div>
+    <div class="status" id="mode"></div>
+  </div>
+
+  <div class="results" id="results"></div>
+  </main>
+
+  <script src="popup.js"></script>
+</body>
+</html>
