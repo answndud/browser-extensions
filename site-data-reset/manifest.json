@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "Site Data Reset",
+  "short_name": "Site Reset",
+  "version": "1.0.0",
+  "description": "Reset cookies, cache, and storage for the current site only.",
+  "permissions": [
+    "activeTab",
+    "browsingData",
+    "storage"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Site Data Reset"
+  },
+  "commands": {
+    "_execute_action": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+X",
+        "mac": "Command+Shift+X"
+      },
+      "description": "Open Site Data Reset"
+    }
+  }
+}

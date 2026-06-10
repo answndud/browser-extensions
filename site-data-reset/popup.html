@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Site Data Reset</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <main class="shell">
+    <header class="header">
+      <div>
+        <div class="title">Site Data Reset</div>
+        <div class="hint">Reset data for the current origin only.</div>
+      </div>
+    </header>
+
+    <section class="targetPanel" aria-label="Current site">
+      <div class="sectionLabel">Current Site</div>
+      <div id="host" class="host">Loading...</div>
+      <div id="origin" class="origin"></div>
+    </section>
+
+    <section class="section">
+      <div class="sectionHeader">
+        <h2>Data Types</h2>
+        <div class="utilityActions">
+          <button id="selectAllBtn" type="button">All</button>
+          <button id="storageOnlyBtn" type="button">Storage</button>
+        </div>
+      </div>
+
+      <div class="dataGrid">
+        <label class="option">
+          <input type="checkbox" data-type="cookies" />
+          <span>
+            <strong>Cookies</strong>
+            <small>Sessions and login state</small>
+          </span>
+        </label>
+
+        <label class="option">
+          <input type="checkbox" data-type="cache" />
+          <span>
+            <strong>HTTP Cache</strong>
+            <small>Cached page resources</small>
+          </span>
+        </label>
+
+        <label class="option">
+          <input type="checkbox" data-type="localStorage" />
+          <span>
+            <strong>Local Storage</strong>
+            <small>Site key-value storage</small>
+          </span>
+        </label>
+
+        <label class="option">
+          <input type="checkbox" data-type="indexedDB" />
+          <span>
+            <strong>IndexedDB</strong>
+            <small>Structured local databases</small>
+          </span>
+        </label>
+
+        <label class="option">
+          <input type="checkbox" data-type="cacheStorage" />
+          <span>
+            <strong>Cache Storage</strong>
+            <small>Service worker caches</small>
+          </span>
+        </label>
+
+        <label class="option">
+          <input type="checkbox" data-type="serviceWorkers" />
+          <span>
+            <strong>Service Workers</strong>
+            <small>Offline/background workers</small>
+          </span>
+        </label>
+
+        <label class="option">
+          <input type="checkbox" data-type="fileSystems" />
+          <span>
+            <strong>File Systems</strong>
+            <small>Site file storage</small>
+          </span>
+        </label>
+
+        <label class="option">
+          <input type="checkbox" data-type="webSQL" />
+          <span>
+            <strong>Web SQL</strong>
+            <small>Legacy database storage</small>
+          </span>
+        </label>
+      </div>
+    </section>
+
+    <label class="reloadOption">
+      <input id="reloadTab" type="checkbox" />
+      <span>Reload tab after reset</span>
+    </label>
+
+    <div class="notice">
+      Cookies can affect shared sessions on the same registered domain.
+    </div>
+
+    <button id="resetBtn" class="resetBtn" type="button" disabled>Reset Site</button>
+
+    <div id="status" class="status" role="status">Loading current tab...</div>
+  </main>
+
+  <script src="popup.js"></script>
+</body>
+</html>
