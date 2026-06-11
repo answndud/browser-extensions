@@ -147,7 +147,11 @@
     const videoId = new URL(window.location.href).searchParams.get('v');
     if (!videoId) throw new Error('비디오 ID 없음');
 
-    const apiKey = getYtcfgValue('INNERTUBE_API_KEY') || 'AIzaSyAO_FJ2SlqU8Q4STEHLGCilw_Y9_11qcW8';
+    const apiKey = getYtcfgValue('INNERTUBE_API_KEY');
+    if (!apiKey) {
+      throw new Error('INNERTUBE_API_KEY를 찾을 수 없습니다. YouTube 페이지에서 런타임 키를 읽지 못했습니다.');
+    }
+
     const resp = await fetch(`/youtubei/v1/player?key=${encodeURIComponent(apiKey)}`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
